@@ -1,0 +1,130 @@
+- STAGE: Before start
+  args: []
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: 'true'
+  short_name: before_start
+- STAGE: Read error correction
+  args: []
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: 'true'
+  short_name: ec_start
+- STAGE: Read error correction
+  args:
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/corrected/configs/config.info
+  config_dir: corrected
+  del_after:
+  - tmp/hammer_ugs3l7u7
+  output_files:
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/corrected/corrected.yaml
+  path: /usr/libexec/spades/spades-hammer
+  short_name: ec_runtool
+- STAGE: corrected reads compression
+  args:
+  - /usr/share/spades/spades_pipeline/scripts/compress_all.py
+  - --input_file
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/corrected/corrected.yaml
+  - --ext_python_modules_home
+  - /usr/share/spades
+  - --max_threads
+  - '16'
+  - --output_dir
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/corrected
+  - --gzip_output
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: /usr/bin/python3
+  short_name: ec_compress
+- STAGE: Read error correction
+  args: []
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: 'true'
+  short_name: ec_finish
+- STAGE: Assembling
+  args: []
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: 'true'
+  short_name: as_start
+- STAGE: K21
+  args:
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K21/configs/config.info
+  config_dir: K21
+  del_after: []
+  output_files: []
+  path: /usr/libexec/spades/spades-core
+  short_name: k21
+- STAGE: K33
+  args:
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/configs/config.info
+  config_dir: K33
+  del_after: []
+  output_files: []
+  path: /usr/libexec/spades/spades-core
+  short_name: k33
+- STAGE: Copy files
+  args:
+  - /usr/share/spades/spades_pipeline/scripts/copy_files.py
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/before_rr.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/before_rr.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/assembly_graph_after_simplification.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/assembly_graph_after_simplification.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/final_contigs.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/contigs.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/first_pe_contigs.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/first_pe_contigs.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/strain_graph.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/strain_graph.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/scaffolds.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/scaffolds.fasta
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/scaffolds.paths
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/scaffolds.paths
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/assembly_graph_with_scaffolds.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/assembly_graph_with_scaffolds.gfa
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/assembly_graph.fastg
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/assembly_graph.fastg
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/K33/final_contigs.paths
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/contigs.paths
+  config_dir: ''
+  del_after:
+  - .bin_reads
+  - tmp/spades_nkw8p1t3
+  output_files: []
+  path: /usr/bin/python3
+  short_name: copy_files
+- STAGE: Assembling
+  args: []
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: 'true'
+  short_name: as_finish
+- STAGE: Breaking scaffolds
+  args:
+  - /usr/share/spades/spades_pipeline/scripts/breaking_scaffolds_script.py
+  - --result_scaffolds_filename
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/scaffolds.fasta
+  - --misc_dir
+  - /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/misc
+  - --threshold_for_breaking_scaffolds
+  - '3'
+  config_dir: ''
+  del_after: []
+  output_files: []
+  path: /usr/bin/python3
+  short_name: bs
+- STAGE: Terminate
+  args: []
+  config_dir: ''
+  del_after:
+  - configs
+  output_files: []
+  path: 'true'
+  short_name: terminate

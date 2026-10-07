@@ -1,0 +1,8 @@
+
+=== Error correction and assembling warnings:
+ * 0:00:23.705    12M / 73M   WARN    General                 (kmer_coverage_model.cpp   : 327)   Valley value was estimated improperly, reset to 5
+ * 0:00:23.708    12M / 73M   WARN    General                 (kmer_coverage_model.cpp   : 366)   Failed to determine erroneous kmer threshold. Threshold set to: 5
+ * 0:00:16.727    17M / 72M   WARN    General                 (kmer_coverage_model.cpp   : 218)   Too many erroneous kmers, the estimates might be unreliable
+ * 0:00:23.264    17M / 72M   WARN    General                 (kmer_coverage_model.cpp   : 327)   Valley value was estimated improperly, reset to 3
+ * 0:00:23.272    17M / 72M   WARN    General                 (kmer_coverage_model.cpp   : 366)   Failed to determine erroneous kmer threshold. Threshold set to: 3
+======= Warnings saved to /mnt/c/Users/ayele/Desktop/RNAseq/esamblajeRNAseq/warnings.log
