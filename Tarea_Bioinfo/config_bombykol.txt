@@ -1,0 +1,13 @@
+receptor = receptor.pdbqt
+ligand = bombykol.pdbqt
+
+center_x = 144.444
+center_y = 136.399
+center_z = 99.018
+
+size_x = 22
+size_y = 22
+size_z = 22
+
+exhaustiveness = 8
+out = bombykol_out.pdbqt
